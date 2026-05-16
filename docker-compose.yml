@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: applywise-postgres
+    environment:
+      POSTGRES_DB: applywise
+      POSTGRES_USER: applywise
+      POSTGRES_PASSWORD: applywise
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
